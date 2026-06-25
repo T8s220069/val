@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Innovators Club | Ignite. Create. Sustain.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#070A13',
+                            card: '#0F1626',
+                            accent: '#3B82F6', // Tech Blue
+                            green: '#10B981',  // Eco Green
+                            purple: '#8B5CF6', // Science Purple
+                            lightText: '#E2E8F0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070A13;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        .tech-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .glassmorphism {
+            background: rgba(15, 22, 38, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-hover:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+        }
+        .glass-green-hover:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070A13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Shimmering Scanline effect */
+        .scanline::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 glassmorphism border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo with robust image fallback -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToSection('hero')">
+                    <div class="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-gradient-to-br from-brand-accent to-brand-green flex items-center justify-center shadow-lg shadow-blue-500/20 overflow-hidden relative">
+                        <img id="custom-logo" src="0.png" alt="Club Logo" class="block h-full w-full object-cover" onerror="this.style.display='none'; document.getElementById('fallback-icon').classList.remove('hidden');">
+                        <i id="fallback-icon" class="fa-solid fa-atom text-white text-lg sm:text-xl animate-spin-slow hidden"></i>
+                    </div>
+                    <div>
+                        <span class="tech-font font-bold text-base sm:text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">YIC</span>
+                        <p class="text-[10px] text-slate-400 font-medium tracking-tight uppercase leading-none hidden sm:block">Young Innovators Club</p>
+                    </div>
+                </div>
+
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="#about" class="text-xs font-semibold hover:text-brand-accent tracking-wider uppercase transition-colors">Who Are We</a>
+                    <a href="#objectives" class="text-xs font-semibold hover:text-brand-accent tracking-wider uppercase transition-colors">Objectives</a>
+                    <a href="#sustainability" class="text-xs font-semibold hover:text-brand-green tracking-wider uppercase transition-colors">Eco-Sorter</a>
+                    <a href="#badge-maker" class="text-xs font-semibold hover:text-cyan-400 tracking-wider uppercase transition-colors">Claim Card</a>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="flex items-center space-x-3">
+                    <a href="#badge-maker" class="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-xs font-medium rounded-lg group bg-gradient-to-br from-cyan-500 to-emerald-500 text-white focus:ring-4 focus:outline-none focus:ring-blue-800">
+                        <span class="relative px-3 py-1.5 sm:px-4 sm:py-2 transition-all ease-in duration-75 bg-brand-dark rounded-md group-hover:bg-opacity-0">
+                            <i class="fa-solid fa-graduation-cap mr-1.5"></i>Get Student Pass
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 px-4">
+        <!-- Background Grid Effect -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+        
+        <!-- Ambient Glowing Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-emerald-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto text-center relative z-10 space-y-8 px-4">
+            <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full glassmorphism text-[11px] text-brand-green tracking-widest font-semibold uppercase border border-emerald-500/30">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span>Igniting Curiosity, Inspiring Innovation, Creating Impact</span>
+            </div>
+
+            <h1 class="tech-font text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-none">
+                <span class="block text-white">Empowering High School</span>
+                <span class="block bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent mt-2">Young Innovators</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-300 font-light leading-relaxed">
+               Welcome to the Young Innovators Club (XUJHS)—a student-led community where science, sustainability, and research come together to explore ideas, solve real-world challenges, and create meaningful impact.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                <a href="#objectives" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/30 transition duration-300 text-center text-sm">
+                    <i class="fa-solid fa-map mr-2"></i>Explore Club Objectives
+                </a>
+                <a href="#sustainability" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold glassmorphism border border-slate-700 text-slate-200 hover:border-emerald-500/40 hover:text-emerald-400 transition duration-300 text-center text-sm">
+                    <i class="fa-solid fa-gamepad text-emerald-500 mr-2"></i>Play Sorter Game
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="pt-12 sm:pt-16 flex justify-center float-animation">
+                <a href="#about" class="flex flex-col items-center text-slate-500 hover:text-white transition-colors">
+                    <span class="text-[10px] uppercase tracking-widest font-semibold mb-2">Scroll to discover</span>
+                    <i class="fa-solid fa-chevron-down text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Core Metrics -->
+    <section id="about" class="py-20 border-t border-slate-900 bg-gradient-to-b from-brand-dark to-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="h-1 w-12 bg-blue-500 rounded-full"></div>
+                    <h2 class="tech-font text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                        Who Are We?
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                       The Young Innovators Club (YIC) of Xavier University Junior High School, under the guidance of Club Moderator Ms. Cherry Ann L. Mahunyag, is a community of young scientists, researchers, and innovators. We believe science extends beyond the classroom and comes alive through innovation, environmental stewardship, technology, and research. Through hands-on learning and real-world problem-solving, we empower students to become responsible leaders and future innovators who create positive change in the community.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                       Whether you aspire to develop sustainable solutions, design technological innovations, or conduct your first research project, YIC is where curiosity becomes creation and ideas become impact.
+                    </p>
+                </div>
+
+                <!-- Showcase Metrics Column -->
+                <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                    <div class="p-6 rounded-2xl glassmorphism glass-hover transition-all duration-300">
+                        <i class="fa-solid fa-microscope text-2xl text-blue-400 mb-3 block"></i>
+                        <h4 class="text-2xl font-bold text-white tech-font">Science-led</h4>
+                        <p class="text-xs text-slate-400 mt-1">Nurturing pre-collegiate laboratory experiment skills.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl glassmorphism glass-hover transition-all duration-300">
+                        <i class="fa-solid fa-seedling text-2xl text-emerald-400 mb-3 block"></i>
+                        <h4 class="text-2xl font-bold text-white tech-font">Eco-Driven</h4>
+                        <p class="text-xs text-slate-400 mt-1">Practicing waste metrics and active sorting campaigns.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl glassmorphism glass-hover transition-all duration-300">
+                        <i class="fa-solid fa-code text-2xl text-purple-400 mb-3 block"></i>
+                        <h4 class="text-2xl font-bold text-white tech-font">Prototyping</h4>
+                        <p class="text-xs text-slate-400 mt-1">Encouraging hardware, software, and dynamic research.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl glassmorphism glass-hover transition-all duration-300">
+                        <i class="fa-solid fa-users text-2xl text-yellow-500 mb-3 block"></i>
+                        <h4 class="text-2xl font-bold text-white tech-font">Collaborative</h4>
+                        <p class="text-xs text-slate-400 mt-1">Fostering lifelong friendships and research networks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Objectives Section (Objectives a - g mapped gracefully) -->
+    <section id="objectives" class="py-20 bg-brand-dark relative border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-brand-accent uppercase tracking-widest text-xs font-bold">Scientific Charter</span>
+                <h2 class="tech-font text-3xl sm:text-5xl font-extrabold text-white">Our Official Core Objectives</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm">Click the scientific categories below to highlight and learn how our club translates specific rules (Objectives a-g) into exciting practical realities.</p>
+                
+                <!-- Objective Categories Filter/Toggle -->
+                <div class="flex flex-wrap justify-center gap-2 mt-8">
+                    <button onclick="filterObjectives('all')" id="btn-obj-all" class="px-4 py-2 rounded-lg text-xs font-semibold border border-blue-500 bg-blue-500/20 text-blue-400 transition-all uppercase tracking-wider">
+                        Show All
+                    </button>
+                    <button onclick="filterObjectives('experiential')" id="btn-obj-experiential" class="px-4 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-blue-500/50 transition-all uppercase tracking-wider">
+                        Learning & Curiosity (a, d, f)
+                    </button>
+                    <button onclick="filterObjectives('sustainability')" id="btn-obj-sustainability" class="px-4 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-500/50 transition-all uppercase tracking-wider">
+                        Eco-Action (b)
+                    </button>
+                    <button onclick="filterObjectives('research')" id="btn-obj-research" class="px-4 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-purple-500/50 transition-all uppercase tracking-wider">
+                        Research & Careers (c, e)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Objectives Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="objectives-container">
+                <!-- Objective A -->
+                <div class="glassmorphism p-6 rounded-2xl transition-all duration-300 glass-hover obj-card" data-category="experiential">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg border border-blue-500/20">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <span class="tech-font text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-950 rounded-md uppercase">Obj A</span>
+                    </div>
+                    <h3 class="tech-font text-base font-bold text-white mb-2">Hands-on Curiosity</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        To encourage curiosity, explore real-life situations, and engage in hands-on learning experiences through self-led experiments and interactive prototyping.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 text-[10px] text-blue-400 font-semibold uppercase">
+                        <i class="fa-solid fa-flask"></i> Weekly laboratory workspace hours
+                    </div>
+                </div>
+
+                <!-- Objective B -->
+                <div class="glassmorphism p-6 rounded-2xl transition-all duration-300 glass-green-hover obj-card" data-category="sustainability">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg border border-emerald-500/20">
+                            <i class="fa-solid fa-recycle"></i>
+                        </div>
+                        <span class="tech-font text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-950 rounded-md uppercase">Obj B</span>
+                    </div>
+                    <h3 class="tech-font text-base font-bold text-white mb-2">Sustainable Campus</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        To provide a sustainable and green school environment through active waste management participation, sorting drives, and educational awareness campaigns.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 text-[10px] text-emerald-400 font-semibold uppercase">
+                        <i class="fa-solid fa-trash-arrow-up"></i> Run & model the Eco-Sorter below
+                    </div>
+                </div>
+
+                <!-- Objective C -->
+                <div class="glassmorphism p-6 rounded-2xl transition-all duration-300 glass-hover obj-card" data-category="research">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-lg border border-purple-500/20">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <span class="tech-font text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-950 rounded-md uppercase">Obj C</span>
+                    </div>
+                    <h3 class="tech-font text-base font-bold text-white mb-2">Applied Research & Development</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Embarking on special science investigations to promote novel scientific design, increase logic formulation, and prototype original student creations.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 text-[10px] text-purple-400 font-semibold uppercase">
+                        <i class="fa-solid fa-award"></i> Peer Innovation Workspace
+                    </div>
+                </div>
+
+                <!-- Objective D -->
+                <div class="glassmorphism p-6 rounded-2xl transition-all duration-300 glass-hover obj-card" data-category="experiential">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg border border-blue-500/20">
+                            <i class="fa-solid fa-bus-simple"></i>
+                        </div>
+                        <span class="tech-font text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-950 rounded-md uppercase">Obj D</span>
+                    </div>
+                    <h3 class="tech-font text-base font-bold text-white mb-2">Scientific Field Explorations</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        To promote and encourage the advancement of Science through immersive trips to active industrial facilities, university labs, and technological science centers.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 text-[10px] text-blue-400 font-semibold uppercase">
+                        <i class="fa-solid fa-industry"></i> Annual research facility excursions
+                    </div>
+                </div>
+
+                <!-- Objective E -->
+                <div class="glassmorphism p-6 rounded-2xl transition-all duration-300 glass-hover obj-card" data-category="research">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-500 text-lg border border-yellow-500/20">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <span class="tech-font text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-950 rounded-md uppercase">Obj E</span>
+                    </div>
+                    <h3 class="tech-font text-base font-bold text-white mb-2">Career Horizons</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        To build a deep, active awareness of professional STEM fields, helping students match high school interests to advanced future opportunities.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 text-[10px] text-yellow-400 font-semibold uppercase">
+                        <i class="fa-solid fa-graduation-cap"></i> Fostering future STEM leaders
+                    </div>
+                </div>
+
+                <!-- Objective F -->
+                <div class="glassmorphism p-6 rounded-2xl transition-all duration-300 glass-green-hover obj-card" data-category="experiential">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg border border-emerald-500/20">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="tech-font text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-950 rounded-md uppercase">Obj F</span>
+                    </div>
+                    <h3 class="tech-font text-base font-bold text-white mb-2">Gamified Social Guild</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        To promote Science, Technology, and Environment in an enjoyable way, creating close friendships with fellow clubbers at regional and national meets.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 text-[10px] text-emerald-400 font-semibold uppercase">
+                        <i class="fa-solid fa-mug-hot"></i> Weekly casual team building labs
+                    </div>
+                </div>
+
+                <!-- Objective G -->
+                <div class="glassmorphism p-6 rounded-2xl transition-all duration-300 glass-hover obj-card col-span-1 md:col-span-2 lg:col-span-3" data-category="sustainability">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <span class="tech-font text-[10px] font-bold text-slate-500 px-2 py-0.5 bg-slate-950 rounded-md uppercase"></span>
+                    </div>
+                    <h3 class="tech-font text-lg font-bold text-white mb-2">YIC Achievement & Milestone</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed font-light">
+                        Since its establishment, the Young Innovators Club has fostered a community of students passionate about Science, Technology, and Environment. Through hands-on investigations, innovation challenges, sustainability initiatives, competitions, educational trips, and community-centered projects, the club has empowered students to develop creative solutions, promote environmental responsibility, and make meaningful contributions to the school and wider community.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2 text-[10px] font-semibold text-emerald-400 uppercase">
+                        <span><i class="fa-solid fa-check-circle mr-1"></i> </span>
+                        <span>Xavier University Junior High School (XUJHS)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eco Hub (Objective B) with Interactive Game -->
+    <section id="sustainability" class="py-20 bg-gradient-to-b from-brand-dark to-slate-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Game Information & Live Fact Board -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Green Campus System (Obj B)</span>
+                    </div>
+                    <h2 class="tech-font text-3xl sm:text-4xl font-extrabold text-white">
+                        The Eco-Sorter Challenge
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+                        Help maintain a sustainable campus! Train your sorting reflexes in our live laboratory simulation. Grab and drag falling materials into their correct recycling bins at the bottom, OR click an item first and then click its correct bin to sort!
+                    </p>
+
+                    <!-- Real-Time Educational Fact Generator (Directly connected to gameplay) -->
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2 relative overflow-hidden scanline">
+                        <div class="flex items-center space-x-2 text-emerald-400 font-semibold text-[11px] uppercase tracking-wider">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>Environmental Knowledge Feed</span>
+                        </div>
+                        <p id="ecoFactText" class="text-xs text-slate-300 leading-relaxed transition-all duration-300">
+                            Did you know? Organic waste in landfills produces methane gas. Composting it properly allows nutrients to return cleanly to nature.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3 text-xs text-slate-400">
+                            <span class="h-5 w-5 rounded bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-[10px] font-bold shrink-0">1</span>
+                            <span>Match falling objects with their correct colored recycling bins.</span>
+                        </div>
+                        <div class="flex items-start gap-3 text-xs text-slate-400">
+                            <span class="h-5 w-5 rounded bg-red-500/20 border border-red-500/30 flex items-center justify-center text-red-400 text-[10px] font-bold shrink-0">2</span>
+                            <span>Wrong sortings or letting items hit the bottom will deplete your Eco-Vitality!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Canvas Frame -->
+                <div class="lg:col-span-7">
+                    <div class="glassmorphism rounded-2xl border border-slate-800 p-4 sm:p-6 overflow-hidden relative shadow-2xl">
+                        <!-- Scoreboard -->
+                        <div class="flex justify-between items-center mb-4 pb-4 border-b border-slate-800">
+                            <div class="flex items-center space-x-6">
+                                <div>
+                                    <span class="text-[9px] text-slate-500 uppercase tracking-widest font-bold block">Synergy Score</span>
+                                    <p class="text-xl font-black text-emerald-400 tech-font animate-pulse" id="current-score">000</p>
+                                </div>
+                                <div>
+                                    <span class="text-[9px] text-slate-500 uppercase tracking-widest font-bold block">Eco-Vitality</span>
+                                    <div class="flex space-x-1 mt-1 text-red-500 text-xs" id="lives-container">
+                                        <i class="fa-solid fa-heart"></i>
+                                        <i class="fa-solid fa-heart"></i>
+                                        <i class="fa-solid fa-heart"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="resetGame()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-semibold border border-slate-800 hover:border-slate-700 transition duration-200 uppercase tracking-wider text-slate-300">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i> Restart Simulator
+                            </button>
+                        </div>
+
+                        <!-- Game Canvas container -->
+                        <div class="relative bg-slate-950 rounded-xl overflow-hidden" style="height: 380px;">
+                            <canvas id="ecoGameCanvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+                            
+                            <!-- Start / Game Over Screen Overlay -->
+                            <div id="gameOverlay" class="absolute inset-0 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10 transition-all duration-300">
+                                <div class="h-14 w-14 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-400 text-2xl mb-4 border border-emerald-500/20">
+                                    <i id="overlayIcon" class="fa-solid fa-recycle"></i>
+                                </div>
+                                <h3 class="tech-font text-xl font-bold text-white mb-2" id="overlayTitle">Eco-Sorter Simulator</h3>
+                                <p class="text-slate-400 text-xs max-w-sm mb-6" id="overlayDesc">Keep our virtual high school clean! Click or drag falling trash directly into their correct recycling stations.</p>
+                                <button onclick="startGame()" id="startBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 font-bold text-white text-xs uppercase tracking-widest shadow-lg shadow-emerald-500/20 transition-all">
+                                    Initialize System
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Guide Tags -->
+                        <div class="grid grid-cols-4 gap-2 mt-4 text-center">
+                            <div class="p-2 bg-emerald-950/40 border border-emerald-900/50 rounded-lg">
+                                <span class="text-[9px] font-bold text-emerald-400 uppercase block">Compost</span>
+                                <p class="text-[8px] text-slate-400 truncate">🍌 🍎 🍉 🍂</p>
+                            </div>
+                            <div class="p-2 bg-blue-950/40 border border-blue-900/50 rounded-lg">
+                                <span class="text-[9px] font-bold text-brand-accent uppercase block">Recyclable</span>
+                                <p class="text-[8px] text-slate-400 truncate">🍼 🥤 🥫 📦</p>
+                            </div>
+                            <div class="p-2 bg-yellow-950/40 border border-yellow-900/50 rounded-lg">
+                                <span class="text-[9px] font-bold text-yellow-400 uppercase block">Dry Paper</span>
+                                <p class="text-[8px] text-slate-400 truncate">📄 📖 ✉️ 📰</p>
+                            </div>
+                            <div class="p-2 bg-purple-950/40 border border-purple-900/50 rounded-lg">
+                                <span class="text-[9px] font-bold text-brand-purple uppercase block">Other/E-Waste</span>
+                                <p class="text-[8px] text-slate-400 truncate">🔋 📱 💡 🔌</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Pass Generator (Badge Maker / Claim Card) -->
+    <section id="badge-maker" class="py-20 bg-brand-dark relative border-t border-slate-900">
+        <!-- Accent Glow elements -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-accent/5 rounded-full filter blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-emerald-400 uppercase tracking-widest text-xs font-bold">Registration Portal</span>
+                <h2 class="tech-font text-3xl sm:text-5xl font-extrabold text-white">GENERATE YOUR PASS</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm">Become a pre-registered member of the Young Innovators Club! Input your details, generate pass, take a screenshot, and receive you student membership application form.</p>
+            </div>
+
+            <!-- Double-Column UI: Left Form, Right Dynamic Badge Preview -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Badge customizer form -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glassmorphism p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <h4 class="tech-font text-sm font-bold text-white mb-2 uppercase tracking-wide">Generate Your Pass</h4>
+                        
+                        <!-- Form fields -->
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Full Student Name</label>
+                                <input type="text" id="pass-input-name" oninput="updatePassBadge()" placeholder="e.g., Cherry Cruz" maxlength="22" class="w-full px-3 py-2 bg-slate-900 border border-slate-850 rounded-lg text-slate-200 text-xs focus:border-brand-accent focus:outline-none transition-all">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Grade Level</label>
+                                    <select id="pass-input-grade" onchange="updatePassBadge()" class="w-full px-3 py-2 bg-slate-900 border border-slate-850 rounded-lg text-slate-200 text-xs focus:border-brand-accent focus:outline-none transition-all">
+                                        <option value="Grade 7">Grade 7</option>
+                                        <option value="Grade 8">Grade 8</option>
+                                        <option value="Grade 9">Grade 9</option>
+                                        <option value="Grade 10" selected>Grade 10</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Card Accent</label>
+                                    <select id="pass-input-color" onchange="updatePassBadge()" class="w-full px-3 py-2 bg-slate-900 border border-slate-850 rounded-lg text-slate-200 text-xs focus:border-brand-accent focus:outline-none transition-all">
+                                        <option value="blue" selected>Tech Blue</option>
+                                        <option value="emerald">Eco Emerald</option>
+                                        <option value="purple">Science Purple</option>
+                                        <option value="gold">Gold Premium</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Specialization Focus</label>
+                                <select id="pass-input-role" onchange="updatePassBadge()" class="w-full px-3 py-2 bg-slate-900 border border-slate-850 rounded-lg text-slate-200 text-xs focus:border-brand-accent focus:outline-none transition-all">
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Biology">Biology</option>
+                                    <option value="Environmental Science" selected>Environmental Science</option>
+                                     <option value="Earth & Space Science" selected>Earth & Space Science</option>
+                                      <option value="Robotics/Technology Science" selected>Robotics/Technology Science</option>
+                            
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Micro copy-to-clipboard button -->
+                        <div class="pt-4 flex gap-2">
+                            <button onclick="downloadBadgeDetails()" class="flex-1 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl font-bold text-white text-[11px] uppercase tracking-wider transition duration-300">
+                                <i class="fa-solid fa-id-card mr-1.5"></i> Register Card
+                            </button>
+                            <button onclick="copyBadgeCode()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 text-[11px] rounded-xl font-bold transition">
+                                <i class="fa-regular fa-copy"></i> Copy details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Visual Pass Preview Card -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <!-- The Cyber Badge Container -->
+                    <div id="badge-theme-wrapper" class="w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-brand-accent/40 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500">
+                        <!-- Hologram shimmer scanning overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 translate-x-[-100%] animate-[shimmer_3s_infinite] pointer-events-none"></div>
+                        
+                        <div class="bg-brand-card rounded-[22px] p-6 space-y-6 relative z-10">
+                            <!-- Header: Club title -->
+                            <div class="flex justify-between items-start">
+                                <div class="flex items-center space-x-2">
+                                    <div id="pass-header-logo-container" class="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-green flex items-center justify-center text-white text-xs overflow-hidden">
+                                        <img src="0.png" alt="YIC Logo" class="block h-full w-full object-cover" onerror="this.style.display='none';">
+                                    </div>
+                                    <div>
+                                        <span class="tech-font font-bold text-xs tracking-wider text-white block leading-none">YIC PRE-REGISTRATION PASS</span>
+                                        <span class="text-[7px] text-slate-400 font-semibold uppercase tracking-tight">Young Innovators Club S.Y. 2026-2027</span>
+                                    </div>
+                                </div>
+                                
+                            </div>
+
+                            <!-- Middle Section: Student Picture space & Meta details -->
+                            <div class="flex items-center space-x-4">
+                                <div class="h-16 w-16 rounded-xl bg-slate-900 border-2 border-brand-accent/30 flex items-center justify-center text-slate-500 text-2xl overflow-hidden shrink-0 relative" id="badge-avatar-frame">
+                                    <i class="fa-solid fa-user-astronaut text-slate-400"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-black leading-none">Name</p>
+                                    <h4 class="text-base font-extrabold text-white leading-tight tech-font" id="badge-visual-name">Cherry Mahunyag</h4>
+                                    <p class="text-[10px] text-brand-accent font-bold leading-none" id="badge-visual-role">Biotech Assistant</p>
+                                </div>
+                            </div>
+
+                            <!-- Footer Section: Club ID specs and holographic QR pattern -->
+                            <div class="pt-4 border-t border-slate-900 flex justify-between items-end gap-2">
+                                <div class="space-y-2">
+                                    <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+                                        <div>
+                                            <span class="text-[7px] text-slate-500 uppercase block leading-none">Grading</span>
+                                            <span class="text-[10px] font-bold text-slate-300 tech-font" id="badge-visual-grade">Grade 10</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[7px] text-slate-500 uppercase block leading-none">Status</span>
+                                            <span class="text-[10px] font-bold text-brand-green tech-font">Interested</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="text-[7px] text-slate-500 uppercase block leading-none">Validation Code</span>
+                                        <span class="text-[8px] font-bold text-slate-500 tech-font" id="badge-visual-serial">YIC-2026-01</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Holographic SVG Matrix Code (Fake QR) -->
+                                <div class="h-14 w-14 p-1 rounded-lg bg-slate-900 border border-slate-800 shrink-0 flex items-center justify-center">
+                                    <svg viewBox="0 0 100 100" class="h-full w-full text-slate-400" fill="currentColor">
+                                        <rect x="0" y="0" width="20" height="20"/>
+                                        <rect x="80" y="0" width="20" height="20"/>
+                                        <rect x="0" y="80" width="20" height="20"/>
+                                        <rect x="30" y="30" width="40" height="40"/>
+                                        <rect x="10" y="45" width="10" height="15"/>
+                                        <rect x="45" y="10" width="15" height="10"/>
+                                        <rect x="80" y="45" width="10" height="35"/>
+                                        <rect x="45" y="80" width="35" height="10"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="border-t border-slate-900 bg-brand-dark py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                
+                <!-- Brand logo left -->
+                <div class="md:col-span-4 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-accent to-brand-green flex items-center justify-center text-white overflow-hidden">
+                            <img src="0.png" alt="YIC Logo" class="block h-full w-full object-cover" onerror="this.style.display='none';">
+                        </div>
+                        <div>
+                            <span class="tech-font font-bold text-lg tracking-wider text-white">YIC</span>
+                            <p class="text-[9px] text-slate-400 font-medium tracking-tight uppercase leading-none">Xavier University Junior High School</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 font-light leading-relaxed max-w-sm">
+                        Inspiring science, fostering community action, and developing future innovations that pave pathways to professional success.
+                    </p>
+                </div>
+
+                <!-- Middle Links -->
+                <div class="md:col-span-4 grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <h5 class="text-xs font-bold text-white uppercase tracking-wider">Explore</h5>
+                        <ul class="space-y-1.5 text-xs text-slate-400 font-light">
+                            <li><a href="#about" class="hover:text-brand-accent transition-colors">Who Are We</a></li>
+                            <li><a href="#objectives" class="hover:text-brand-accent transition-colors">Objectives (a-g)</a></li>
+                            <li><a href="#sustainability" class="hover:text-brand-green transition-colors">Eco-Sorter Game</a></li>
+                            <li><a href="#badge-maker" class="hover:text-brand-accent transition-colors">Claim Card Pass</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h5 class="text-xs font-bold text-white uppercase tracking-wider">Community</h5>
+                        <ul class="space-y-1.5 text-xs text-slate-400 font-light">
+                            <li><a href="https://xu.edu.ph" target="_blank" rel="noopener" class="hover:text-brand-accent transition-colors">XUJHS Campus</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Side Contact Info -->
+                <div class="md:col-span-4 space-y-3 text-xs text-slate-400 font-light">
+                    <h5 class="text-xs font-bold text-white uppercase tracking-wider">Club Oversight</h5>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-user-tie text-brand-accent shrink-0 mt-0.5"></i>
+                        <span>Club Moderator: <strong class="text-slate-300">Ms. Cherry Ann L. Mahunyag</strong></span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-school text-brand-green shrink-0 mt-0.5"></i>
+                        <span>Xavier University Ateneo de Cagayan, Philippines</span>
+                    </div>
+                    <div class="pt-2 flex space-x-3 text-sm text-slate-500">
+                        <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="mt-8 pt-8 border-t border-slate-900 text-center text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
+                &copy; 2026 Young Innovators Club (YIC). Xavier University Junior High School (XUJHS). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification system toast container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Smooth scrolling helper
+        function scrollToSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if(el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ==========================================
+        // 1. Core Objectives Interactive Filter
+        // ==========================================
+        function filterObjectives(category) {
+            const cards = document.querySelectorAll('.obj-card');
+            const btns = {
+                all: document.getElementById('btn-obj-all'),
+                experiential: document.getElementById('btn-obj-experiential'),
+                sustainability: document.getElementById('btn-obj-sustainability'),
+                research: document.getElementById('btn-obj-research')
+            };
+
+            // Reset active button styles
+            for (let b in btns) {
+                if (btns[b]) {
+                    btns[b].className = "px-4 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-blue-500/50 transition-all uppercase tracking-wider";
+                }
+            }
+
+            // Set active class
+            if (btns[category]) {
+                if (category === 'all') {
+                    btns[category].className = "px-4 py-2 rounded-lg text-xs font-semibold border border-blue-500 bg-blue-500/20 text-blue-400 transition-all uppercase tracking-wider";
+                } else if (category === 'sustainability') {
+                    btns[category].className = "px-4 py-2 rounded-lg text-xs font-semibold border border-emerald-500 bg-emerald-500/20 text-emerald-400 transition-all uppercase tracking-wider";
+                } else if (category === 'research') {
+                    btns[category].className = "px-4 py-2 rounded-lg text-xs font-semibold border border-purple-500 bg-purple-500/20 text-purple-400 transition-all uppercase tracking-wider";
+                } else {
+                    btns[category].className = "px-4 py-2 rounded-lg text-xs font-semibold border border-blue-500 bg-blue-500/20 text-blue-400 transition-all uppercase tracking-wider";
+                }
+            }
+
+            // Hide/show cards
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'block';
+                    card.classList.add('animate-pulse-slow');
+                    setTimeout(() => card.classList.remove('animate-pulse-slow'), 600);
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ==========================================
+        // 2. Cyber Student Pass Generator Logic
+        // ==========================================
+        function updatePassBadge() {
+            const nameIn = document.getElementById('pass-input-name').value.trim();
+            const gradeIn = document.getElementById('pass-input-grade').value;
+            const colorIn = document.getElementById('pass-input-color').value;
+            const roleIn = document.getElementById('pass-input-role').value;
+
+            // Target visual nodes
+            const bName = document.getElementById('badge-visual-name');
+            const bRole = document.getElementById('badge-visual-role');
+            const bGrade = document.getElementById('badge-visual-grade');
+            const bAccent = document.getElementById('badge-visual-accent');
+            const bSerial = document.getElementById('badge-visual-serial');
+            const bLogo = document.getElementById('pass-header-logo-container');
+            const bTheme = document.getElementById('badge-theme-wrapper');
+            const bAvatar = document.getElementById('badge-avatar-frame');
+
+            // Set fallback name
+            bName.innerText = nameIn ? nameIn : "Cherry Cruz";
+            bRole.innerText = roleIn;
+            bGrade.innerText = gradeIn;
+
+            // Generate stable hash serial based on name length
+            const simpleHash = Math.abs((nameIn + roleIn).split('').reduce((a,b)=>{a=((a<<5)-a)+b.charCodeAt(0);return a&a},0)).toString(16).toUpperCase();
+            bSerial.innerText = `YIC-${simpleHash || '490B2313'}-X`;
+
+            // Adjust theme gradient styles dynamically
+            if (colorIn === 'emerald') {
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-emerald-500 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-emerald-500/20 text-emerald-400 font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-emerald-500/30 flex items-center justify-center text-emerald-500 text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-emerald-400 font-bold leading-none";
+            } else if (colorIn === 'purple') {
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-purple-500 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-purple-500/20 text-purple-400 font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-purple-500/30 flex items-center justify-center text-purple-500 text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-purple-400 font-bold leading-none";
+            } else if (colorIn === 'gold') {
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-yellow-500 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-yellow-500/20 text-yellow-400 font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-yellow-500/30 flex items-center justify-center text-yellow-500 text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-yellow-500 font-bold leading-none";
+            } else {
+                // Default Blue
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-brand-accent/40 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-green flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-brand-accent/20 text-brand-accent font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-brand-accent/30 flex items-center justify-center text-brand-accent text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-brand-accent font-bold leading-none";
+            }
+        }
+
+        function downloadBadgeDetails() {
+            const name = document.getElementById('pass-visual-name')?.innerText || document.getElementById('pass-input-name').value || "Cherry Cruz";
+            const role = document.getElementById('pass-input-role').value;
+            const serial = document.getElementById('badge-visual-serial').innerText;
+            
+            showToast(`Generating Club Registration details...`, 'info');
+            setTimeout(() => {
+                showToast(`SUCCESS: Student registered under ID ${serial}!`, 'success');
+            }, 1000);
+        }
+
+        function copyBadgeCode() {
+            const name = document.getElementById('badge-visual-name').innerText;
+            const role = document.getElementById('badge-visual-role').innerText;
+            const grade = document.getElementById('badge-visual-grade').innerText;
+            const serial = document.getElementById('badge-visual-serial').innerText;
+            
+            const txt = `XUJHS Young Innovators Club Pass\nName: ${name}\nGrade: ${grade}\nSpecialization: ${role}\nSerial: ${serial}`;
+            
+            // Clipboard standard API with fallback
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = txt;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            
+            showToast("Copied card details to clipboard!", "success");
+        }
+
+        // ==========================================
+        // 3. Toast Notifications System
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if(!container) return;
+
+            const el = document.createElement('div');
+            el.className = "p-3 rounded-xl border text-xs font-semibold text-white shadow-xl flex items-center gap-2 transition-all duration-300 pointer-events-auto translate-y-4 opacity-0";
+            
+            let icon = '<i class="fa-solid fa-info-circle text-blue-400"></i>';
+            if (type === 'success') {
+                el.className += " bg-emerald-950/90 border-emerald-500/40";
+                icon = '<i class="fa-solid fa-circle-check text-emerald-400 animate-bounce"></i>';
+            } else if (type === 'error') {
+                el.className += " bg-red-950/90 border-red-500/40";
+                icon = '<i class="fa-solid fa-circle-exclamation text-red-500"></i>';
+            } else if (type === 'warning') {
+                el.className += " bg-yellow-950/90 border-yellow-500/40";
+                icon = '<i class="fa-solid fa-triangle-exclamation text-yellow-400"></i>';
+            } else {
+                el.className += " bg-slate-900/90 border-slate-700/40";
+            }
+
+            el.innerHTML = `${icon} <span>${message}</span>`;
+            container.appendChild(el);
+
+            // Animate In
+            setTimeout(() => {
+                el.classList.remove('translate-y-4', 'opacity-0');
+            }, 50);
+
+            // Clear out
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => el.remove(), 400);
+            }, 3500);
+        }
+
+        // ==========================================
+        // 4. Interactive Eco-Sorter Canvas Game Engine
+        // ==========================================
+        function revealSTEMMatch(type) {
+            const outcomeBox = document.getElementById('pathfinderOutcome');
+            const badge = document.getElementById('path-badge');
+            const title = document.getElementById('path-career-title');
+            const desc = document.getElementById('path-desc');
+            const activity = document.getElementById('path-activity');
+
+            const matches = {
+                robotics: {
+                    badge: "Robotics & IoT Excellence",
+                    title: "Cybernetic Automation Architect",
+                    desc: "Design custom robotics, sensor microprocessors, and automated irrigation elements for modern agricultural harvesting in tropical settings.",
+                    act: "Arduino Smart Lab",
+                    color: "text-brand-accent bg-brand-accent/20"
+                },
+                ecology: {
+                    badge: "Environmental Biotechnology",
+                    title: "Marine & Eco-System Restoration Expert",
+                    desc: "Apply microbial biochemistry and engineered materials to compost city waste and filter agricultural runoff safely before entering local bays.",
+                    act: "Eco-Sorter Active Project",
+                    color: "text-brand-green bg-brand-green/20"
+                },
+                research: {
+                    badge: "Chemical Sciences & IP",
+                    title: "Senior Research Biogeneticist",
+                    desc: "Extract natural plant compounds to test organic antimicrobial resistance against local high-school crop blight patterns.",
+                    act: "IP Draft Portfolio Blueprint",
+                    color: "text-brand-purple bg-brand-purple/20"
+                },
+                computing: {
+                    badge: "Software and Cognitive Systems",
+                    title: "Deep Neural Network Modeler",
+                    desc: "Write classification algorithms and train lightweight AI models to sort satellite telemetry data for active watershed protection analysis.",
+                    act: "GitHub AI Sandbox Hours",
+                    color: "text-yellow-500 bg-yellow-500/20"
+                }
+            };
+
+            const data = matches[type];
+            if (data) {
+                badge.innerText = data.badge;
+                badge.className = `text-xs px-2 py-0.5 rounded uppercase font-bold tech-font ${data.color}`;
+                title.innerText = data.title;
+                desc.innerText = data.desc;
+                activity.innerHTML = `<i class="fa-solid fa-flask mr-1"></i> Suggested Activity: ${data.act}`;
+                
+                outcomeBox.classList.remove('hidden');
+                outcomeBox.classList.add('animate-pulse-slow');
+                setTimeout(() => outcomeBox.classList.remove('animate-pulse-slow'), 500);
+
+                showToast(`Profile Matched: ${data.title}!`, 'success');
+            }
+        }
+
+        // ==========================================
+        // 3. Pre-Collegiate Science Fairs Timelines
+        // ==========================================
+        function activateTimelineStep(stepNumber) {
+            // Manage step buttons highlight
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`step-btn-${i}`);
+                const panel = document.getElementById(`step-panel-${i}`);
+                if (btn && panel) {
+                    if (i === stepNumber) {
+                        btn.className = "w-full p-3 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/50 flex items-center gap-3 text-xs font-bold transition-all text-left";
+                        btn.querySelector('span').className = "h-6 w-6 rounded-lg bg-purple-500 text-white flex items-center justify-center text-[10px]";
+                        panel.classList.remove('hidden');
+                    } else {
+                        btn.className = "w-full p-3 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 flex items-center gap-3 text-xs font-bold transition-all text-left hover:border-slate-700";
+                        btn.querySelector('span').className = "h-6 w-6 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center text-[10px]";
+                        panel.classList.add('hidden');
+                    }
+                }
+            }
+        }
+
+        // Mini Scientific Calc Tool
+        function calculatePPM() {
+            const calcBox = document.getElementById('calculatorBox');
+            const calcTitle = document.getElementById('calcTitle');
+            const calcForm = document.getElementById('calcForm');
+
+            calcTitle.innerText = "Parts Per Million (PPM) Workspace";
+            calcForm.innerHTML = `
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[8px] uppercase text-slate-400 mb-1">Mass of Solute (mg)</label>
+                        <input type="number" id="solute-mass" value="50" class="w-full p-1 bg-slate-900 border border-slate-800 text-white rounded text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[8px] uppercase text-slate-400 mb-1">Volume of Solution (L)</label>
+                        <input type="number" id="solution-vol" value="0.25" class="w-full p-1 bg-slate-900 border border-slate-800 text-white rounded text-xs">
+                    </div>
+                </div>
+                <button onclick="runPPMCalc()" class="w-full py-1 bg-purple-600 hover:bg-purple-500 text-white text-[9px] font-bold uppercase rounded tracking-wider transition">Run Conversion</button>
+                <div id="calc-result" class="p-2 bg-slate-900 rounded border border-slate-800 text-slate-300 text-[10px]">Result will appear here.</div>
+            `;
+            calcBox.classList.remove('hidden');
+        }
+
+        function calculateDilution() {
+            const calcBox = document.getElementById('calculatorBox');
+            const calcTitle = document.getElementById('calcTitle');
+            const calcForm = document.getElementById('calcForm');
+
+            calcTitle.innerText = "Molarity Dilution Simulator (C1 * V1 = C2 * V2)";
+            calcForm.innerHTML = `
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[8px] uppercase text-slate-400 mb-1">Stock Molarity (C1)</label>
+                        <input type="number" id="dil-c1" value="12" class="w-full p-1 bg-slate-900 border border-slate-800 text-white rounded text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[8px] uppercase text-slate-400 mb-1">Target Volume (V2 - Liters)</label>
+                        <input type="number" id="dil-v2" value="0.5" class="w-full p-1 bg-slate-900 border border-slate-800 text-white rounded text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[8px] uppercase text-slate-400 mb-1">Target Molarity (C2)</label>
+                        <input type="number" id="dil-c2" value="1.5" class="w-full p-1 bg-slate-900 border border-slate-800 text-white rounded text-xs">
+                    </div>
+                </div>
+                <button onclick="runDilutionCalc()" class="w-full py-1 bg-purple-600 hover:bg-purple-500 text-white text-[9px] font-bold uppercase rounded tracking-wider transition">Run Dilution Math</button>
+                <div id="calc-result" class="p-2 bg-slate-900 rounded border border-slate-800 text-slate-300 text-[10px]">Required Stock Volume (V1) will appear here.</div>
+            `;
+            calcBox.classList.remove('hidden');
+        }
+
+        function runPPMCalc() {
+            const mass = parseFloat(document.getElementById('solute-mass').value);
+            const vol = parseFloat(document.getElementById('solution-vol').value);
+            const res = document.getElementById('calc-result');
+            if (isNaN(mass) || isNaN(vol) || vol <= 0) {
+                res.innerHTML = "<span class='text-red-500'>Please enter valid parameters.</span>";
+                return;
+            }
+            const ppm = mass / vol;
+            res.innerHTML = `PPM Output Concentration: <strong class="text-purple-400">${ppm.toFixed(2)} mg/L (ppm)</strong>`;
+        }
+
+        function runDilutionCalc() {
+            const c1 = parseFloat(document.getElementById('dil-c1').value);
+            const v2 = parseFloat(document.getElementById('dil-v2').value);
+            const c2 = parseFloat(document.getElementById('dil-c2').value);
+            const res = document.getElementById('calc-result');
+            if (isNaN(c1) || isNaN(v2) || isNaN(c2) || c1 <= 0) {
+                res.innerHTML = "<span class='text-red-500'>Please enter valid parameters. C1 must be greater than 0.</span>";
+                return;
+            }
+            const v1 = (c2 * v2) / c1;
+            const ml = v1 * 1000;
+            res.innerHTML = `Required Stock (V1) Volume: <strong class="text-purple-400">${v1.toFixed(4)} Liters (${ml.toFixed(1)} mL)</strong>`;
+        }
+
+        function closeCalculator() {
+            document.getElementById('calculatorBox').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 4. Cyber Student Pass Generator Logic
+        // ==========================================
+        function updatePassBadge() {
+            const nameIn = document.getElementById('pass-input-name').value.trim();
+            const gradeIn = document.getElementById('pass-input-grade').value;
+            const colorIn = document.getElementById('pass-input-color').value;
+            const roleIn = document.getElementById('pass-input-role').value;
+
+            // Target visual nodes
+            const bName = document.getElementById('badge-visual-name');
+            const bRole = document.getElementById('badge-visual-role');
+            const bGrade = document.getElementById('badge-visual-grade');
+            const bAccent = document.getElementById('badge-visual-accent');
+            const bSerial = document.getElementById('badge-visual-serial');
+            const bLogo = document.getElementById('pass-header-logo-container');
+            const bTheme = document.getElementById('badge-theme-wrapper');
+            const bAvatar = document.getElementById('badge-avatar-frame');
+
+            // Set fallback name
+            bName.innerText = nameIn ? nameIn : "Cherry Cruz";
+            bRole.innerText = roleIn;
+            bGrade.innerText = gradeIn;
+
+            // Generate stable hash serial based on name length
+            const simpleHash = Math.abs((nameIn + roleIn).split('').reduce((a,b)=>{a=((a<<5)-a)+b.charCodeAt(0);return a&a},0)).toString(16).toUpperCase();
+            bSerial.innerText = `YIC-${simpleHash || '490B2313'}-X`;
+
+            // Adjust theme gradient styles dynamically
+            if (colorIn === 'emerald') {
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-emerald-500 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-emerald-500/20 text-emerald-400 font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-emerald-500/30 flex items-center justify-center text-emerald-500 text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-emerald-400 font-bold leading-none";
+            } else if (colorIn === 'purple') {
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-purple-500 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-purple-500/20 text-purple-400 font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-purple-500/30 flex items-center justify-center text-purple-500 text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-purple-400 font-bold leading-none";
+            } else if (colorIn === 'gold') {
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-yellow-500 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-yellow-500/20 text-yellow-400 font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-yellow-500/30 flex items-center justify-center text-yellow-500 text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-yellow-500 font-bold leading-none";
+            } else {
+                // Default Blue
+                bTheme.className = "w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-brand-accent/40 via-slate-800 to-slate-950 shadow-2xl relative overflow-hidden transition-all duration-500";
+                bLogo.className = "h-8 w-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-green flex items-center justify-center text-white text-xs overflow-hidden";
+                bLogo.innerHTML = '<img src="0.png" alt="Club Logo" class="h-full w-full object-cover" onerror="this.style.display=\'none\';">';
+                bAccent.className = "text-[7px] bg-brand-accent/20 text-brand-accent font-black tracking-widest uppercase px-1.5 py-0.5 rounded tech-font";
+                bAvatar.className = "h-16 w-16 rounded-xl bg-slate-900 border-2 border-brand-accent/30 flex items-center justify-center text-brand-accent text-2xl overflow-hidden shrink-0 relative";
+                bRole.className = "text-[10px] text-brand-accent font-bold leading-none";
+            }
+        }
+
+        function downloadBadgeDetails() {
+            const name = document.getElementById('pass-visual-name')?.innerText || document.getElementById('pass-input-name').value || "Cherry Cruz";
+            const role = document.getElementById('pass-input-role').value;
+            const serial = document.getElementById('badge-visual-serial').innerText;
+            
+            showToast(`Generating Club Registration details...`, 'info');
+            setTimeout(() => {
+                showToast(`SUCCESS: Student registered under ID ${serial}!`, 'success');
+            }, 1000);
+        }
+
+        function copyBadgeCode() {
+            const name = document.getElementById('badge-visual-name').innerText;
+            const role = document.getElementById('badge-visual-role').innerText;
+            const grade = document.getElementById('badge-visual-grade').innerText;
+            const serial = document.getElementById('badge-visual-serial').innerText;
+            
+            const txt = `XUJHS Young Innovators Club Pass\nName: ${name}\nGrade: ${grade}\nSpecialization: ${role}\nSerial: ${serial}`;
+            
+            // Clipboard standard API with fallback
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = txt;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            
+            showToast("Copied card details to clipboard!", "success");
+        }
+
+        // ==========================================
+        // 5. Toast Notifications System
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if(!container) return;
+
+            const el = document.createElement('div');
+            el.className = "p-3 rounded-xl border text-xs font-semibold text-white shadow-xl flex items-center gap-2 transition-all duration-300 pointer-events-auto translate-y-4 opacity-0";
+            
+            let icon = '<i class="fa-solid fa-info-circle text-blue-400"></i>';
+            if (type === 'success') {
+                el.className += " bg-emerald-950/90 border-emerald-500/40";
+                icon = '<i class="fa-solid fa-circle-check text-emerald-400 animate-bounce"></i>';
+            } else if (type === 'error') {
+                el.className += " bg-red-950/90 border-red-500/40";
+                icon = '<i class="fa-solid fa-circle-exclamation text-red-500"></i>';
+            } else if (type === 'warning') {
+                el.className += " bg-yellow-950/90 border-yellow-500/40";
+                icon = '<i class="fa-solid fa-triangle-exclamation text-yellow-400"></i>';
+            } else {
+                el.className += " bg-slate-900/90 border-slate-700/40";
+            }
+
+            el.innerHTML = `${icon} <span>${message}</span>`;
+            container.appendChild(el);
+
+            // Animate In
+            setTimeout(() => {
+                el.classList.remove('translate-y-4', 'opacity-0');
+            }, 50);
+
+            // Clear out
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => el.remove(), 400);
+            }, 3500);
+        }
+
+        // ==========================================
+        // 6. Interactive Eco-Sorter Canvas Game Engine
+        // ==========================================
+        const canvas = document.getElementById('ecoGameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('current-score');
+        const livesCont = document.getElementById('lives-container');
+        const factText = document.getElementById('ecoFactText');
+
+        // Game Configuration Settings
+        let score = 0;
+        let lives = 3;
+        let gameActive = false;
+        let animationFrameId = null;
+        let items = [];
+        let particles = [];
+        let itemSpawnTimer = 0;
+        let baseSpeed = 1.4;
+
+        // Sorting categories
+        const BIN_COUNT = 4;
+        const CATEGORIES = {
+            1: { name: "Compostable", color: "#10b981", bg: "rgba(16, 185, 129, 0.15)", emojis: ["🍌", "🍎", "🍉", "🍂"] },
+            2: { name: "Recyclable", color: "#3b82f6", bg: "rgba(59, 130, 246, 0.15)", emojis: ["🍼", "🥤", "🥫", "📦"] },
+            3: { name: "Dry Paper", color: "#eab308", bg: "rgba(234, 179, 8, 0.15)", emojis: ["📄", "📖", "✉️", "📰"] },
+            4: { name: "E-Waste / Other", color: "#8b5cf6", bg: "rgba(139, 92, 246, 0.15)", emojis: ["🔋", "📱", "💡", "🔌"] }
+        };
+
+        // Eco-Facts associated with sorted elements
+        const ECO_FACTS = [
+            "Organic materials in high-tech composts release essential nitrates, returning nourishment directly back into the garden soil.",
+            "Recycling aluminum cans reduces up to 95% of energy requirements compared to raw bauxite extraction processes.",
+            "Dry paper fibers can be processed and reused up to six times, protecting forested watersheds from deforestation.",
+            "Improper lithium battery disposal leaks heavy metals. Specialized recycling blocks contamination risks within community soils.",
+            "Plastic bottles require over 450 years to decompose naturally. Active daily recycling is essential for clean coastlines."
+        ];
+
+        // Interaction States
+        let grabbedItem = null;
+        let selectedItem = null; // Click-to-sort mode support
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Size Canvas to parent
+        function resizeCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            const parent = canvas.parentElement;
+            canvas.width = parent.clientWidth * dpr;
+            canvas.height = parent.clientHeight * dpr;
+            ctx.scale(dpr, dpr);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Canvas Coordinates Helper (DPR safe)
+        function getCanvasMouseCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            // Works for touch and mouse
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width / (window.devicePixelRatio || 1)),
+                y: (clientY - rect.top) * (canvas.height / rect.height / (window.devicePixelRatio || 1))
+            };
+        }
+
+        // Particle Class
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.vx = (Math.random() - 0.5) * 6;
+                this.vy = (Math.random() - 0.5) * 6;
+                this.alpha = 1;
+                this.size = Math.random() * 4 + 2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= 0.03;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Falling Item Class
+        class TrashItem {
+            constructor() {
+                const logicalWidth = canvas.width / (window.devicePixelRatio || 1);
+                this.radius = 24;
+                this.x = Math.random() * (logicalWidth - this.radius * 2) + this.radius;
+                this.y = -this.radius;
+                this.vy = Math.random() * 0.8 + baseSpeed;
+                this.category = Math.floor(Math.random() * 4) + 1;
+                
+                const emojiPool = CATEGORIES[this.category].emojis;
+                this.emoji = emojiPool[Math.floor(Math.random() * emojiPool.length)];
+                this.isDragging = false;
+                this.angle = Math.random() * Math.PI;
+                this.angleSpeed = (Math.random() - 0.5) * 0.02;
+            }
+
+            update() {
+                if (!this.isDragging) {
+                    this.y += this.vy;
+                }
+                this.angle += this.angleSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+
+                // Glow ring
+                const categoryColor = CATEGORIES[this.category].color;
+                ctx.shadowColor = categoryColor;
+                ctx.shadowBlur = this.isDragging || selectedItem === this ? 15 : 4;
+
+                // Base container circle
+                ctx.fillStyle = this.isDragging || selectedItem === this ? "rgba(30, 41, 59, 0.9)" : "rgba(15, 23, 42, 0.75)";
+                ctx.strokeStyle = categoryColor;
+                ctx.lineWidth = this.isDragging || selectedItem === this ? 3 : 1.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Draw Emoji
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "20px Inter";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(this.emoji, 0, 0);
+
+                ctx.restore();
+            }
+        }
+
+        // Draw Bins HUD elements at the bottom
+        function drawBins() {
+            const cw = canvas.width / (window.devicePixelRatio || 1);
+            const ch = canvas.height / (window.devicePixelRatio || 1);
+            const binWidth = cw / BIN_COUNT;
+            const binHeight = 65;
+
+            for (let i = 0; i < BIN_COUNT; i++) {
+                const catId = i + 1;
+                const cat = CATEGORIES[catId];
+                const bx = i * binWidth;
+                const by = ch - binHeight;
+
+                // Bin area box shadow & coloring
+                ctx.save();
+                ctx.fillStyle = cat.bg;
+                ctx.strokeStyle = cat.color;
+                ctx.lineWidth = 2;
+                
+                // Draw rounded top corners for modern look
+                ctx.beginPath();
+                ctx.moveTo(bx + 6, by);
+                ctx.lineTo(bx + binWidth - 6, by);
+                ctx.quadraticCurveTo(bx + binWidth, by, bx + binWidth, by + 6);
+                ctx.lineTo(bx + binWidth, by + binHeight);
+                ctx.lineTo(bx, by + binHeight);
+                ctx.lineTo(bx, by + 6);
+                ctx.quadraticCurveTo(bx, by, bx + 6, by);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Icon / Identifier label
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 9px Orbitron";
+                ctx.textAlign = "center";
+                ctx.fillText(cat.name.toUpperCase(), bx + binWidth / 2, by + 26);
+
+                ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+                ctx.font = "8px Inter";
+                ctx.fillText(`Target Bin ${catId}`, bx + binWidth / 2, by + 44);
+                ctx.restore();
+            }
+        }
+
+        // Spark explosion on successful matches
+        function createExplosion(x, y, color) {
+            for (let i = 0; i < 15; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        // Gameplay Main Loop
+        function gameLoop() {
+            if (!gameActive) return;
+
+            const cw = canvas.width / (window.devicePixelRatio || 1);
+            const ch = canvas.height / (window.devicePixelRatio || 1);
+
+            // Clear
+            ctx.fillStyle = "#030712";
+            ctx.fillRect(0, 0, cw, ch);
+
+            // Spawn loop
+            itemSpawnTimer++;
+            if (itemSpawnTimer > Math.max(35, 90 - score)) {
+                items.push(new TrashItem());
+                itemSpawnTimer = 0;
+            }
+
+            // Draw and update Trash items
+            for (let i = items.length - 1; i >= 0; i--) {
+                const item = items[i];
+                item.update();
+                item.draw();
+
+                // Check collision with bins if dropped/dragged near bottom
+                const binHeight = 65;
+                if (item.y + item.radius >= ch - binHeight) {
+                    const binIndex = Math.floor(item.x / (cw / BIN_COUNT));
+                    const targetedCategory = binIndex + 1;
+
+                    // Evaluate category matching
+                    if (targetedCategory === item.category) {
+                        // Success matching
+                        score += 10;
+                        scoreEl.innerText = String(score).padStart(3, '0');
+                        createExplosion(item.x, item.y, CATEGORIES[item.category].color);
+                        showToast(`Correct sorting! Synergy score increased.`, 'success');
+                        
+                        // Update environmental fact dynamically from pool
+                        factText.innerText = ECO_FACTS[Math.floor(Math.random() * ECO_FACTS.length)];
+                        
+                        // Increase dynamic falling speed
+                        baseSpeed = 1.4 + (score / 150);
+                    } else {
+                        // Error sorting matching
+                        triggerMissPenalties();
+                    }
+
+                    // Remove from active list
+                    if (grabbedItem === item) grabbedItem = null;
+                    if (selectedItem === item) selectedItem = null;
+                    items.splice(i, 1);
+                }
+            }
+
+            // Draw and update burst particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            // Render bottom Bins overlay
+            drawBins();
+
+            // Connect lines if click-to-sort mode is active (Selected state visualization)
+            if (selectedItem) {
+                ctx.save();
+                ctx.strokeStyle = CATEGORIES[selectedItem.category].color;
+                ctx.setLineDash([4, 4]);
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(selectedItem.x, selectedItem.y);
+                ctx.lineTo(mouseX, mouseY);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        // Trigger lives loss / warnings
+        function triggerMissPenalties() {
+            lives--;
+            updateHeartsUI();
+            showToast("Mismatched recycling sorting! Vitality decreased.", 'warning');
+            
+            if (lives <= 0) {
+                endGame();
+            }
+        }
+
+        function updateHeartsUI() {
+            livesCont.innerHTML = "";
+            for (let i = 0; i < 3; i++) {
+                if (i < lives) {
+                    livesCont.innerHTML += '<i class="fa-solid fa-heart"></i>';
+                } else {
+                    livesCont.innerHTML += '<i class="fa-regular fa-heart opacity-30"></i>';
+                }
+            }
+        }
+
+        // ==========================================
+        // Interaction Handlers (Mouse / Touch)
+        // ==========================================
+        function onDown(e) {
+            if (!gameActive) return;
+            const coords = getCanvasMouseCoords(e);
+            mouseX = coords.x;
+            mouseY = coords.y;
+
+            // Find clicked item
+            let found = null;
+            for (let item of items) {
+                const dist = Math.hypot(item.x - coords.x, item.y - coords.y);
+                if (dist < item.radius + 15) {
+                    found = item;
+                    break;
+                }
+            }
+
+            if (found) {
+                // Drag start
+                grabbedItem = found;
+                grabbedItem.isDragging = true;
+                selectedItem = found; // Also select for click-to-sort mode
+            } else {
+                // If a user has selected an item and clicks a bin directly, sort it there!
+                const ch = canvas.height / (window.devicePixelRatio || 1);
+                const cw = canvas.width / (window.devicePixelRatio || 1);
+                if (selectedItem && coords.y >= ch - 70) {
+                    const binIndex = Math.floor(coords.x / (cw / BIN_COUNT));
+                    // Target center of correct bin
+                    selectedItem.x = (binIndex + 0.5) * (cw / BIN_COUNT);
+                    selectedItem.y = ch - 10; // Trigger collision directly
+                    selectedItem.isDragging = false;
+                    grabbedItem = null;
+                } else {
+                    selectedItem = null;
+                }
+            }
+        }
+
+        function onMove(e) {
+            if (!gameActive) return;
+            const coords = getCanvasMouseCoords(e);
+            mouseX = coords.x;
+            mouseY = coords.y;
+
+            if (grabbedItem) {
+                const cw = canvas.width / (window.devicePixelRatio || 1);
+                // Clamp horizontal dragging within borders
+                grabbedItem.x = Math.max(grabbedItem.radius, Math.min(cw - grabbedItem.radius, coords.x));
+                grabbedItem.y = coords.y;
+            }
+        }
+
+        function onUp(e) {
+            if (grabbedItem) {
+                grabbedItem.isDragging = false;
+                grabbedItem = null;
+            }
+        }
+
+        // Register Touch & Mouse inputs seamlessly
+        canvas.addEventListener('mousedown', onDown);
+        canvas.addEventListener('mousemove', onMove);
+        canvas.addEventListener('mouseup', onUp);
+
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); onDown(e); });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); onMove(e); });
+        canvas.addEventListener('touchend', (e) => { e.preventDefault(); onUp(e); });
+
+        // Game State Controls
+        function startGame() {
+            document.getElementById('gameOverlay').classList.add('hidden');
+            score = 0;
+            lives = 3;
+            baseSpeed = 1.4;
+            items = [];
+            particles = [];
+            itemSpawnTimer = 0;
+            scoreEl.innerText = "000";
+            updateHeartsUI();
+            
+            gameActive = true;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            gameLoop();
+            
+            showToast("Eco-Sorter Simulator Initialized!", "success");
+        }
+
+        function endGame() {
+            gameActive = false;
+            cancelAnimationFrame(animationFrameId);
+
+            const overlay = document.getElementById('gameOverlay');
+            const title = document.getElementById('overlayTitle');
+            const desc = document.getElementById('overlayDesc');
+            const btn = document.getElementById('startBtn');
+            const icon = document.getElementById('overlayIcon');
+
+            icon.className = "fa-solid fa-trophy text-yellow-500 animate-bounce";
+            title.innerText = "Simulation Completed!";
+            desc.innerHTML = `Great work protecting Xavier University campus! <br>Final Synergy Score: <strong class="text-emerald-400 text-lg">${score}</strong>`;
+            btn.innerText = "Reinitialize System";
+            
+            overlay.classList.remove('hidden');
+            showToast(`Game Over. Final score: ${score}`, "info");
+        }
+
+        function resetGame() {
+            endGame();
+            setTimeout(startGame, 300);
+        }
+
+        // Handle initial load settings
+        window.onload = function() {
+            updatePassBadge();
+            filterObjectives('all');
+        }
+    </script>
+</body>
+</html>
